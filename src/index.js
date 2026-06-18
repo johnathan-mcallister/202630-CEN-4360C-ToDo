@@ -6,17 +6,24 @@ const prompt = require('prompt-sync')({sinint:true});
 
 let toDos = [];
 
-let count = 1;
-
-console.log('To-Do application started.');
-
-while (count <= 10) {
-    const answer = prompt(`Enter to-do item ${count}: `);
+function addTodo(index) {
+    const answer = prompt('Enter to-do item #' + index + ': ');
     toDos.push(answer.trim());
-    count++;
 }
 
-console.log('Your to-do list:');
-toDos.forEach((todo, index) => {
-    console.log(`${index + 1}. ${todo}`);
-});
+function displayToDos() {
+    console.log('Your to-do list:');
+    toDos.forEach((todo, index) => {
+        console.log(`${index + 1}. ${todo}`);
+    });
+}
+
+function makeToDoList(count) {
+    console.log('To-Do application started.');
+    for (let i = 0; i < count; i++) {
+        addTodo(i + 1);
+    }
+    displayToDos();
+}
+
+makeToDoList(10);
